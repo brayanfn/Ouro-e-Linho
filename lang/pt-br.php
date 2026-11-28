@@ -14,5 +14,14 @@ $text = [
     'size'            => 'Tamanho',
     'stock'           => 'Estoque',
     'current_image'   => 'Imagem atual',
-    'keep_image_hint' => 'Deixe em branco para manter a imagem atual.'
+    'keep_image_hint' => 'Deixe em branco para manter a imagem atual.',
+    'home'            => 'Home',
+    'products'        => 'Products',
+    'cart'            => 'Cart',
+    'profile'         => 'Profile',
+    'account'         => 'Account',
+    'u-orders'        => 'My orders',
+    'settings'        => 'Settings',
+    'leave'           => 'Log out',
+    'search'          => 'Search',
 ];
