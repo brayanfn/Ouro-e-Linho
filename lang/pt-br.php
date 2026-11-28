@@ -29,4 +29,11 @@ $text = [
     'shop_now'        => 'Shop now',
     'see_all'         => 'See all',
     'view_product'    => 'View product',
+    'general'         => 'All',
+    'pants'           => 'Pants',
+    'shirts'          => 'T-shirts',
+    'jackets'         => 'Jackets',
+    'coats'           => 'Coats',
+    'sweatshirts'     => 'Sweatshirts',
+    'no_image_is_set_to_this_product' => 'This product has no image.',
 ];
