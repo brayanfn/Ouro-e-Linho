@@ -8,10 +8,11 @@ if (isset($_GET['lang']) && in_array($_GET['lang'], $allowedLanguages)) {
 $lang = $_SESSION['lang'] ?? 'en-us';
 require_once __DIR__ . '/../lang/' . $lang . '.php';
 
+$isAdmin = isset($_SESSION['user_id']) && ($_SESSION['user_role'] ?? '') === 'admin';
+
 ?>
 
 <header>
-    <link href="../assets/css/style.css" rel="stylesheet">
     <nav class="navbar md:navbar-expand bg-1">
         <div class="container-fluid">
         <a href="<?= BASE_URL ?>/pages/index.php">Ouro-e-Linho</a>
@@ -30,11 +31,24 @@ require_once __DIR__ . '/../lang/' . $lang . '.php';
                             <a class="nav-link active" aria-current="page" href="<?= BASE_URL ?>/pages/index.php"><?= $text['home']?></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link" href="<?= BASE_URL ?>/pages/catalog/catalog.php"><?= $text['products']?></a>
+                            <a class="nav-link" href="<?= BASE_URL ?>/pages/catalog.php"><?= $text['products']?></a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link disabled" aria-disabled="true"><?= $text['cart']?></a>
                         </li>
+                        <?php if ($isAdmin): ?>
+                            <li class="nav-item">
+                                <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
+                                    <?= $text['admin_area'] ?>
+                                </button>
+                                <div class="menu">
+                                    <a class="menu-item" href="<?= BASE_URL ?>/admin/products/create.php"><?= $text['new_product'] ?></a>
+                                    <a class="menu-item disabled" href="<?= BASE_URL ?>/admin/products/edit.php"><?= $text['edit_product'] ?></a>
+                                    <a class="menu-item disabled" href="#"><?= $text['products'] ?></a>
+                                    <a class="menu-item disabled" href="#"><?= $text['orders'] ?></a>
+                                </div>
+                            </li>
+                        <?php endif; ?>
                         <li class="nav-item">
                             <button class="nav-link" type="button" data-bs-toggle="menu" aria-expanded="false">
                                 <?= $text['profile']?>
@@ -42,9 +56,9 @@ require_once __DIR__ . '/../lang/' . $lang . '.php';
                             <div class="menu">
                                 <a class="menu-item" href="<?= BASE_URL ?>/pages/<?= isset($_SESSION['user_id']) ? '#' : 'login.php' ?>"><?= $text['account']?></a>
                                 <a class="menu-item disabled" href="#"><?= $text['u-orders']?></a>
-                                <a class="menu-item disabled" href="#"><?= $text['settings']?></a>
+                                <a class="menu-item disabled" href="#"><?= $text['settings']?></a>                                
                                 <hr class="menu-divider">
-                                <a class="menu-item" href="<?= BASE_URL ?>/pages/logout.php"><?= $text['leave']?></a>
+                                <a class="menu-item" href="<?= BASE_URL ?>/admin/logout.php"><?= $text['leave']?></a>
                             </div>
                         </li>
                     </ul>
