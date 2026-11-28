@@ -19,6 +19,23 @@ $categories = $stmt->fetchAll(PDO::FETCH_COLUMN);
         </div>
     </section>
 
+    <section class="store-benefits p-12">
+        <div class="store-benefits__item">
+            <h3 class="store-benefits__title"><?= $text['free_shipping'] ?></h3>
+            <p class="store-benefits__description"><?= $text['free_shipping_description'] ?></p>
+        </div>
+
+        <div class="store-benefits__item">
+            <h3 class="store-benefits__title"><?= $text['free_returns'] ?></h3>
+            <p class="store-benefits__description"><?= $text['free_returns_description'] ?></p>
+        </div>
+
+        <div class="store-benefits__item">
+            <h3 class="store-benefits__title"><?= $text['quality'] ?></h3>
+            <p class="store-benefits__description"><?= $text['quality_description'] ?></p>
+        </div>
+    </section>
+
     <?php foreach ($categories as $c => $category): ?>
         <?php
         $stmt = $con->prepare("SELECT * FROM products WHERE category = :categoria");
@@ -28,13 +45,13 @@ $categories = $stmt->fetchAll(PDO::FETCH_COLUMN);
 
         <?php if ($products): ?>
             <section class="product-carousel">
-                <div id="carousel<?= $c ?>" class="carousel slide product-carousel__slider" data-bs-ends="stop">
+                <div id="carousel-<?= $category ?>" class="carousel slide product-carousel__slider" data-bs-ends="stop">
                     <div class="product-carousel__header d-flex justify-content-between align-items-center">
                         <div class="d-flex flex-row justify-content-between align-items-center w-100">
                             <h5 class="product-carousel__title mb-0"><?= htmlspecialchars($category) ?></h5>
                             <div class="d-flex product-carousel__controls">
-                                <p class="px-4"><?= $text['see_all'] ?></p>
-                                <div>
+                                <a href="<?= BASE_URL ?>/pages/catalog.php?category=<?= urlencode($category) ?>" class="px-4"><?= $text['see_all'] ?></a>
+                                <div class="d-flex flex-row justify-content-between align-items-center">
                                     <button class="product-carousel__button btn-icon btn-sm" type="button" data-bs-target="#carousel<?= $c ?>" data-bs-slide="prev" style="--bs-carousel-control-icon-width: 1rem;">
                                         <span class="carousel-icon-prev" aria-hidden="true"></span>
                                         <span class="visually-hidden">Anterior</span>

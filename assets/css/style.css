@@ -17,8 +17,31 @@ body{
 }
 
 .hero {
-    background-color: var(--secondary-color);
-    border-color: var(--primary-color);
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(0, 0, 0, 1) 20%,
+            rgba(0, 0, 0, .95) 30%,
+            rgb(0, 0, 0, .90) 40%,
+            rgba(0, 0, 0, .85) 50%,
+            rgba(0, 0, 0, .80) 60%,
+            rgba(0, 0, 0, .70) 70%,
+            transparent
+        ),
+
+        url("../images/heroBG.jpg");
+
+    background-size: cover;
+    background-position: center;
+    height: 550px;
+}
+
+.hero__content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-start ;
+    height: 100%;
 }
 
 .hero__title {
@@ -38,10 +61,12 @@ body{
     color: var(--secondary-color);
     font-family: "Montserrat";
     font-weight: 600;
+    text-transform: uppercase;
     letter-spacing: 3px;
     border: 0;
     transition: transform 0.3s ease-in-out,
                 background-color 0.3s ease-in-out;
+    margin-top: auto;
 }
 
 .hero__button:hover {
@@ -50,7 +75,7 @@ body{
 }
 
 .product-card__image {
-    max-height: 250px;
+    height: 200px;
     object-fit: contain;
     width: 100%;
     border-radius: 0;
@@ -88,7 +113,7 @@ body{
 }
 
 .product-carousel__slider{
-    --bs-carousel-items: 2;
+    --bs-carousel-items: 1;
     --bs-carousel-items-gap: 1rem;
 }
 
@@ -154,9 +179,102 @@ body{
     border-color: #000000;
 }
 
+.product-carousel__header {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding-bottom: 5px;
+}
+
+.product-carousel__header::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: var(--primary-color);
+    border-radius: 10px;
+}
+
+.store-benefits {
+    display: flex;
+    justify-content: space-around;
+    align-items: stretch;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.store-benefits__item {
+    flex: 1;
+    color: var(--primary-color);
+    padding: 2.5rem 1.5rem;
+    background-color: var(--secondary-color);
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.store-benefits__item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.store-benefits__title {
+    font-family: "Cormorant Garamond", serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.store-benefits__description {
+    font-family: "Montserrat", sans-serif;
+    font-size: 0.85rem;
+    color: var(--tertiary-color);
+    margin: 0;
+}
+
+.product-carousel__controls a{
+    color: var(--secondary-color);
+    font-family: "Montserrat", sans-serif;
+}
+
+@media (min-width: 401px) {
+    .product-carousel__slider{
+        --bs-carousel-items: 2;
+    }
+}
+
 @media (min-width: 1024px) {
+    
     .hero__title {
         font-size: 5rem;
+    }
+
+    .hero {
+        background-image:
+            linear-gradient(
+                90deg,
+                rgba(0, 0, 0, 1) 20%,
+                rgba(0, 0, 0, .95) 30%,
+                rgb(0, 0, 0, .90) 40%,
+                rgba(0, 0, 0, .85) 50%,
+                rgba(0, 0, 0, .80) 60%,
+                rgba(0, 0, 0, .70) 70%,
+                transparent
+            ),
+
+            url("../images/heroBG_desktop.jpg");
+
+        background-size: cover;
+        background-position: center;
+        height: 450px;
     }
 
     .product-carousel__slider{
@@ -177,6 +295,10 @@ body{
     .cart-card__body{
         height: 390px;
     }
+    
+    .store-benefits {
+        flex-direction: row;
+    }
 }
 
 .card-product{
@@ -189,6 +311,23 @@ body{
     font-family: "Montserrat";
 }
 
+.card-product__img-wrapper,
+.card-product__img-placeholder {
+    width: 100%;
+    height: 300px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card-product__img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    display: block;
+}
 .card-product__action{
     padding: 20px;
 }
