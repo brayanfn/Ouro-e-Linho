@@ -36,4 +36,12 @@ $text = [
     'coats'           => 'Coats',
     'sweatshirts'     => 'Sweatshirts',
     'no_image_is_set_to_this_product' => 'This product has no image.',
+    'footer_message'  => 'Elegance has no gender. Style has no limits.',
+    'manage_products' => 'Manage the store products.',
+    'no_products'     => 'No products registered.',
+    'actions'         => 'Actions',
+    'edit'            => 'Edit',
+    'register_product' => 'Register product',
+    'edit_product_description' => 'Change the product data and save your changes.',
+    'category'        => 'Category'
 ];
