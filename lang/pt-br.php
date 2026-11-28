@@ -43,5 +43,14 @@ $text = [
     'edit'            => 'Editar',
     'register_product' => 'Cadastrar produto',
     'edit_product_description' => 'Altere os dados do produto e salve as alterações.',
-    'category'        => 'Categoria'
+    'category'        => 'Categoria',
+    'signup'          => 'Cadastrar-se',
+    'username'        => 'Nome de usuário',
+    'password'        => 'Senha',
+    'error_signup'    => 'Ocorreu um erro ao realizar o cadastro.',
+    'have_account'    => 'Já possui uma conta?',
+    'login'           => 'Entrar',
+    'error_login'     => 'Nome de usuário ou senha incorretos.',
+    'no_account'      => 'Não possui uma conta?',
+    
 ];
