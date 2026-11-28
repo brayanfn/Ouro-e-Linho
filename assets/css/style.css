@@ -356,13 +356,13 @@ body{
 }
 
 .product-detail__title{
-    font-family: "Comorant Garamond";
-    font-size: 50px;
+    font-family: "Cormorant Garamond";
+    font-size: 40px;
 }
 
 .product-detail__price{
     font-family: "Montserrat";
-    font-size: 25px;
+    font-size: 18px;
 }
 
 .product-detail__cart{
@@ -371,7 +371,9 @@ body{
     font-family: "Montserrat";
     font-weight: 550;
     letter-spacing: 2px;
+    max-height: 400px;
 }
+
 
 .product-detail__text{
     font-family: "Montserrat";
@@ -380,21 +382,31 @@ body{
 
 .product-detail__body{
     border-top: 2px solid;
-}
-
-.product-detail{
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-   
-}
-
-.product-detail__body{
     padding-top: 50px;
     padding-bottom: 50px;
 }
 
+.product-detail{
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 2rem;
+}
+
+.product-detail__img-wrapper {
+    width: 100%;
+}
+
+.product-detail__img-wrapper img {
+    display: block;
+    max-width: 440px;
+    aspect-ratio: 4 / 5;
+    object-fit: contain;
+    margin: 0 auto;
+}
+
 .product-detail__related-products h2{
-    font-family: "Comorant Garamond";
+    font-family: "Cormorant Garamond";
     font-size: 50px;
     text-align: center;
     padding-top: 50px;
@@ -403,5 +415,9 @@ body{
 
 .product-detail__description{
     font-family: "Montserrat", serif;
-    letter-spacing: 1px;
+    letter-spacing: 0.5px;
+    max-width: 900px;
+    font-size: 1rem;
+    line-height: 1.8;
+    text-align: left;
 }
