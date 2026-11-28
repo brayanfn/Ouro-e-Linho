@@ -52,5 +52,16 @@ $text = [
     'login'           => 'Entrar',
     'error_login'     => 'Nome de usuário ou senha incorretos.',
     'no_account'      => 'Não possui uma conta?',
-    
+    'buy'             => 'Comprar',
+    'admin_area'      => 'Painel administrativo',
+    'orders'          => 'Pedidos',
+    'no_product_found' => 'Nenhum produto encontrado.',
+    'go_to_products'  => 'Ir para produtos',
+    'no_image_set_to_this_product' => 'Este produto não possui imagem.',
+    'quantity'        => 'Quantidade',
+    'total_price'     => 'Preço total',
+    'details'         => 'Detalhes',
+    'select_a_size'   => 'Selecione um tamanho',
+    'put_in_cart'     => 'Adicionar ao carrinho',
+    'related_products' => 'Produtos relacionados',
 ];
