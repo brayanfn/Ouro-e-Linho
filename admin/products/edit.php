@@ -11,7 +11,7 @@ require_once __DIR__ . '/../../includes/auth-admin.php';
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 
 if (!$id) {
-   header('Location: ' . BASE_URL . '/admin/products/index.php');
+   header('Location: ' . BASE_URL . '/apages/catalog.php');
     exit;
 }
 
@@ -19,12 +19,11 @@ $stmt = $con->prepare("SELECT * FROM products WHERE id = :id"); // Procura pelo 
 $stmt->execute([':id' => $id]); // Executa a consulta usando o id
 $product = $stmt->fetch(PDO::FETCH_ASSOC); // Pega o produto que foi encontrado
 
-if (!$product) { // Se o produto não for encontrado, redireciona para a página inicial
-    header('Location: ' . BASE_URL . '/admin/products/index.php');
+if (!$product) { 
+    header('Location: ' . BASE_URL . '/apages/catalog.php');
     exit;
 }
 
-/** Mensagem de erro vinda do update.php (se houver) */
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 
