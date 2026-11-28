@@ -40,6 +40,13 @@ CREATE TABLE `products` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
+-- Despejando dados para a tabela `products`
+--
+
+INSERT INTO `products` (`id`, `name`, `description`, `price`, `image`, `stock`, `created_at`, `size`, `category`) VALUES
+(7, 'Camiseta Slim Social', 'Camiseta de material leve e confortável que permite a pele respirar', 64.48, '/ouro-e-linho/assets/uploads/4e5b6d99ee78f63dfa36ff25f9289ce2.jpg', 12, '2026-11-28 22:38:42', 'M', 'shirt');
+
+--
 -- Índices para tabelas despejadas
 --
 
