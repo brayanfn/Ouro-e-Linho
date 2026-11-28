@@ -54,11 +54,11 @@ $related = $stmtRelated->fetchAll(PDO::FETCH_ASSOC);
         <section class="product-detail__visual">
             <div class="product-detail__visual-content">
                 <?php if(!empty($product['image'])):?>
-                    <div class="product-detail__img-wrapper py-8">
-                        <img src="<?= BASE_URL ?>/assets/uploads/products/<?= htmlspecialchars($product['image']) ?>" class="card-img-top card__img">
+                    <div class="product-detail__img-wrapper py-2">
+                        <img src="<?= htmlspecialchars($product['image']) ?>">
                     </div>
                     <?php else: ?>
-                        <div class="product-detail__img-placeholder py-8">
+                        <div class="product-detail__img-placeholder py-2">
                             <p class="product-detail__text">
                                 <?= $text['no_image_is_set_to_this_product'] ?>
                             </p>
@@ -82,7 +82,7 @@ $related = $stmtRelated->fetchAll(PDO::FETCH_ASSOC);
                                 <option value="" selected disabled><?= $text['select_a_size'] ?></option>
                                 <option value="P">P</option>
                                 <option value="M">M</option>
-                                <option value="G">g</option>
+                                <option value="G">G</option>
                             </select>
                         </div>
                         <a class="product-detail__cart btn btn-solid theme-primary" href="#">
@@ -102,17 +102,17 @@ $related = $stmtRelated->fetchAll(PDO::FETCH_ASSOC);
         <div class="container product-detail__related-products">
             <h2> Produtos Semelhantes </h2>
             <div class="container text-center py-6" data-bs-theme="light">
-                <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 10px; row-gap: 10px">
+                <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 10px;">
                     <?php foreach ($related as $item): ?>
                         <section class="card card-product h-100 py-6">
                             <?php if(!empty($item['image'])):?>
                                 <div class="card-product__img-wrapper">
-                                    <img src="<?= BASE_URL ?>/assets/uploads/products/<?= htmlspecialchars($item['image']) ?>" class="card-img-top card__img">
+                                    <img src="<?= htmlspecialchars($item['image']) ?>" class="card-product__img">
                                 </div>
                                 <?php else: ?>
                                     <div class="card-product__img-placeholder">
                                         <p class="card-text card-product__text">
-                                            No Image is set to this product
+                                            <?= $text['no_image_is_set_to_this_product'] ?>
                                         </p>
                                     </div>
                                 <?php endif; ?>
