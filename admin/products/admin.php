@@ -16,4 +16,12 @@ unset($_SESSION['flash']);
 
 require_once __DIR__ . '/../../includes/header.php';
 require_once __DIR__ . '/../../includes/navbar.php';
+
+$categories = [
+    'shirt'      => $text['shirts'],
+    'pant'       => $text['pants'],
+    'jacket'     => $text['jackets'],
+    'coat'       => $text['coats'],
+    'sweatshirt' => $text['sweatshirts'],
+];
 ?>
