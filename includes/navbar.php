@@ -62,8 +62,17 @@ $isAdmin = isset($_SESSION['user_id']) && ($_SESSION['user_role'] ?? '') === 'ad
                             </div>
                         </li>
                     </ul>
-                    <form class="hstack gap-2" role="search">
-                        <input class="form-control w-100" type="search" placeholder="<?= $text['search']?>" aria-label="Search" />
+                    <form class="hstack gap-2" role="search" action="<?= BASE_URL ?>/pages/catalog.php" method="get">
+                        <div style="position: relative; flex: 1;">
+                            <input id="searchInput" class="form-control w-100" type="search" name="q"
+                                autocomplete="off"
+                                data-base-url="<?= BASE_URL ?>"
+                                value="<?= htmlspecialchars($_GET['q'] ?? '') ?>"
+                                placeholder="<?= $text['search']?>" aria-label="Search" />
+                            <div id="searchResults" hidden
+                                style="position: absolute; top: 100%; left: 0; right: 0; z-index: 1050; background: #fff; border: 1px solid #ddd;">
+                            </div>
+                        </div>
                         <button class="btn-solid btn-icon theme-secondary" type="submit">
                             <svg class="bi" width="16" height="16">
                                 <use href="#search"/>
