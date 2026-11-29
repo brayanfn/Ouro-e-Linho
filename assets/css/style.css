@@ -423,7 +423,7 @@ body{
     font-family: "Montserrat";
     font-weight: 550;
     letter-spacing: 2px;
-    max-height: 400px;
+    width: 100%;
 }
 
 
