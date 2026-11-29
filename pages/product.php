@@ -85,9 +85,10 @@ $related = $stmtRelated->fetchAll(PDO::FETCH_ASSOC);
                                 <option value="G">G</option>
                             </select>
                         </div>
-                        <a class="product-detail__cart btn btn-solid theme-primary" href="#">
-                            <?= $text['put_in_cart'] ?>
-                        </a>
+                        <form action="<?= BASE_URL ?>/pages/cart.php" method="POST">
+                            <input type="hidden" name="add" value="<?= $product['id'] ?>">
+                            <button class="product-detail__cart btn btn-solid theme-primary"><?= $text['put_in_cart'] ?></button>
+                        </form>
                     </div>
                 </div>
             </div>
