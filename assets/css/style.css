@@ -297,6 +297,16 @@ body{
     color: var(--tertiary-color);
 }
 
+.navbar .drawer-body .navbar-nav {
+    position: relative;
+    z-index: 2;
+}
+
+.navbar .drawer-body form[role="search"] {
+    position: relative;
+    z-index: 1;
+}
+
 @media (min-width: 401px) {
     .product-carousel__slider{
         --bs-carousel-items: 2;
