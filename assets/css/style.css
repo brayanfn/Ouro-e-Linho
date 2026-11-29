@@ -245,6 +245,58 @@ body{
     font-family: "Montserrat", sans-serif;
 }
 
+.navbar{
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    padding: 30px 20px;
+}
+
+.navbar-brand{
+    padding: 0;
+    width: 130px;
+    height: 39px;
+    object-fit: contain;
+}
+
+.nav-link{
+    color: var(--primary-color);
+    font-family: "Montserrat", sans-serif;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-item {
+    transition: transform 0.3s ease-in-out;
+}
+
+.nav-item:hover {
+    transform: translateY(-2px);
+}
+
+.nav-link:hover {
+    transform: translateY(-2px);
+}
+
+.navbar .menu {
+    background-color: var(--secondary-color);
+}
+
+.nav-item .menu a {
+    color: var(--primary-color);
+    font-family: "Montserrat", sans-serif;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.navbar .drawer {
+    background-color: var(--secondary-color);
+}
+
+.navbar .drawer-header {
+    color: var(--tertiary-color);
+}
+
 @media (min-width: 401px) {
     .product-carousel__slider{
         --bs-carousel-items: 2;
