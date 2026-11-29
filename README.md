@@ -63,7 +63,9 @@ A licença do projeto é a GNU General Public License v3.0.
 
 ## 🤖 Declaração de Uso de Inteligência Artificial
 
-| Ferramenta               | Etapa           | Finalidade                                     | Validação                                          |
-| ------------------------ | --------------- | ---------------------------------------------- | ---------------------------------------------------|
-| ChatGPT                  | Documentação    | Auxílio na criação do README.md                | Texto e conteúdo revisado e analisado pela equipe  |
-| ChatGPT                  | Documentação    | Auxílio na documentação do código              | Documentação analisada e revisada pela equipe       |
+| Ferramenta                        | Etapa           | Finalidade                                                      | Validação                                                    |
+| --------------------------------- | --------------- | --------------------------------------------------------------- | ------------------------------------------------------------ |
+| ChatGPT                           | Documentação    | Auxílio na criação do README.md                                 | Texto e conteúdo revisado e analisado pela equipe            |
+| ChatGPT                           | Documentação    | Auxílio na documentação do código                               | Documentação analisada e revisada pela equipe                |
+| Claude e ChatGPT                  | Desenvolvimento | Apoio na estilização e resolução de dúvidas relacionadas ao CSS | Estilização revisada, ajustada e validada pela equipe.       |
+| ChatGPT                           | Desenvolvimento | Auxílio na identificação e análise de erros no código.          | Correções analisadas, implementadas e validadas pela equipe. |

@@ -43,9 +43,9 @@ $isAdmin = isset($_SESSION['user_id']) && ($_SESSION['user_role'] ?? '') === 'ad
                                 </button>
                                 <div class="menu">
                                     <a class="menu-item" href="<?= BASE_URL ?>/admin/products/create.php"><?= $text['new_product'] ?></a>
-                                    <a class="menu-item disabled" href="<?= BASE_URL ?>/admin/products/edit.php"><?= $text['edit_product'] ?></a>
-                                    <a class="menu-item disabled" href="#"><?= $text['products'] ?></a>
-                                    <a class="menu-item disabled" href="#"><?= $text['orders'] ?></a>
+                                    <a class="menu-item" href="<?= BASE_URL ?>/admin/products/index.php"><?= $text['edit_product'] ?></a>
+                                    <a class="menu-item" href="<?= BASE_URL ?>/admin/products/index.php"><?= $text['products'] ?></a>
+                                    <a class="menu-item" href="#"><?= $text['orders'] ?></a>
                                 </div>
                             </li>
                         <?php endif; ?>

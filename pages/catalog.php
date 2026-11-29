@@ -57,7 +57,7 @@ $products = $stmt->fetchAll(PDO::FETCH_ASSOC);
         <div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); column-gap: 10px; row-gap: 10px"> 
             <?php foreach ($products as $product): ?>
                 <div class="col">
-                    <section class="card card-product h-100>
+                    <section class="card card-product h-100">
                         <?php if(!empty($product['image'])):?>
                                     <div class="card-product__img-wrapper">
                                         <img src="<?= htmlspecialchars($product['image']) ?>" class="card-product__img">
