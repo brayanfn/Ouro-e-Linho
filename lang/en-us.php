@@ -67,5 +67,8 @@ $text = [
     'free_shipping_description' => 'Free shipping description',
     'free_returns_description'  => 'Free returns description',
     'quality_description'       => 'Quality description',
-    'add_to_cart'               => 'Add to Cart'
+    'add_to_cart'               => 'Add to Cart',
+    'free_shipping' => 'Free shipping',
+    'free_returns' => 'Free returns',
+    'quality'       => 'Quality',
 ];

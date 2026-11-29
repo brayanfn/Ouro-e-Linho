@@ -67,5 +67,8 @@ $text = [
     'free_shipping_description' => 'Descrição do frete grátis',
     'free_returns_description'  => 'Descrição das devoluções gratuitas',
     'quality_description'       => 'Descrição da qualidade',
-    'add_to_cart'               => 'Adicionar ao carrinho'
+    'add_to_cart'               => 'Adicionar ao carrinho',
+    'free_shipping' => 'Frete grátis',
+    'free_returns' => 'Devolução gratuita',
+    'quality'       => 'Qualidade',
 ];
