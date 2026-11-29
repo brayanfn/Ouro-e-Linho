@@ -34,7 +34,7 @@ $isAdmin = isset($_SESSION['user_id']) && ($_SESSION['user_role'] ?? '') === 'ad
                             <a class="nav-link" href="<?= BASE_URL ?>/pages/catalog.php"><?= $text['products']?></a>
                         </li>
                         <li class="nav-item">
-                            <a class="nav-link disabled" aria-disabled="true"><?= $text['cart']?></a>
+                            <a class="nav-link" href="<?= BASE_URL ?>/pages/cart.php" aria-disabled="true"><?= $text['cart']?></a>
                         </li>
                         <?php if ($isAdmin): ?>
                             <li class="nav-item">
@@ -43,9 +43,8 @@ $isAdmin = isset($_SESSION['user_id']) && ($_SESSION['user_role'] ?? '') === 'ad
                                 </button>
                                 <div class="menu">
                                     <a class="menu-item" href="<?= BASE_URL ?>/admin/products/create.php"><?= $text['new_product'] ?></a>
-                                    <a class="menu-item" href="<?= BASE_URL ?>/admin/products/index.php"><?= $text['edit_product'] ?></a>
                                     <a class="menu-item" href="<?= BASE_URL ?>/admin/products/index.php"><?= $text['products'] ?></a>
-                                    <a class="menu-item" href="#"><?= $text['orders'] ?></a>
+                                    <a class="menu-item disabled" href="#"><?= $text['orders'] ?></a>
                                 </div>
                             </li>
                         <?php endif; ?>
