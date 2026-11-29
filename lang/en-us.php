@@ -64,4 +64,8 @@ $text = [
     'actions' => 'Actions',
     'edit' => 'Edit',
     'edit_product_description' => 'Change the product data and save your changes.',
+    'free_shipping_description' => 'Free shipping description',
+    'free_returns_description'  => 'Free returns description',
+    'quality_description'       => 'Quality description',
+    'add_to_cart'               => 'Add to Cart'
 ];
