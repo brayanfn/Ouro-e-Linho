@@ -15,7 +15,7 @@ $isAdmin = isset($_SESSION['user_id']) && ($_SESSION['user_role'] ?? '') === 'ad
 <header>
     <nav class="navbar md:navbar-expand bg-1">
         <div class="container-fluid">
-        <a href="<?= BASE_URL ?>/pages/index.php">Ouro-e-Linho</a>
+        <a href="<?= BASE_URL ?>/pages/index.php"><img src="<?= BASE_URL ?>/assets/images/logo.svg" alt="Ouro-e-Linho" class="navbar-brand"></a>
             <button class="btn-icon navbar-toggler" type="button" data-bs-toggle="drawer" data-bs-target="#navbarDrawer"
                 aria-controls="navbarDrawer" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon" aria-hidden="true"></span>

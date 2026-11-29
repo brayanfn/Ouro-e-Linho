@@ -76,7 +76,7 @@ $categories = $stmt->fetchAll(PDO::FETCH_COLUMN);
                                         
                                         <form action="<?= BASE_URL ?>/pages/cart.php" method="POST">
                                             <input type="hidden" name="add" value="<?= $p['id'] ?>">
-                                            <button type="submit" class="btn-solid theme-primary product-card__link"><?= $text['add_to_cart'] ?></button>
+                                            <button type="submit" class="btn-solid theme-primary product-card__link"><?= $text['put_in_cart'] ?></button>
                                         </form>
 
                                         <a href="<?= BASE_URL ?>/pages/product.php?id=<?= $p['id'] ?>" class="btn-solid theme-primary product-card__link"><?= $text['view_product'] ?></a>
