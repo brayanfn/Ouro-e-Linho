@@ -50,9 +50,10 @@ require_once __DIR__ . '/../../includes/navbar.php';
                         'camiseta' => $text['shirts'],
                         'calca'    => $text['pants'],
                         'jaqueta'  => $text['jackets'],
+                        'casaco'   => $text['coats'],
+                        'moleton'  => $text['sweatshirts'], 
                     ];
                 ?>
-        
                 
                 <div class="row">
                     <div class="col-md-6">
