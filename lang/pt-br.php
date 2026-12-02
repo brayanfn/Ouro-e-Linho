@@ -71,4 +71,5 @@ $text = [
     'free_shipping' => 'Frete grátis',
     'free_returns' => 'Devolução gratuita',
     'quality'       => 'Qualidade',
+    'id' => 'ID',
 ];
