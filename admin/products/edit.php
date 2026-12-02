@@ -11,7 +11,7 @@ require_once __DIR__ . '/../../includes/auth-admin.php';
 $id = filter_var($_GET['id'] ?? '', FILTER_VALIDATE_INT);
 
 if (!$id) {
-   header('Location: ' . BASE_URL . '/apages/catalog.php');
+   header('Location: ' . BASE_URL . '/admin/products/index.php');
     exit;
 }
 
@@ -20,7 +20,7 @@ $stmt->execute([':id' => $id]); // Executa a consulta usando o id
 $product = $stmt->fetch(PDO::FETCH_ASSOC); // Pega o produto que foi encontrado
 
 if (!$product) { 
-    header('Location: ' . BASE_URL . '/apages/catalog.php');
+    header('Location: ' . BASE_URL . '/admin/products/index.php');
     exit;
 }
 
