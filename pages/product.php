@@ -80,9 +80,12 @@ $related = $stmtRelated->fetchAll(PDO::FETCH_ASSOC);
                             <label for="size" class="form-label"><?= $text['size'] ?></label>
                             <select class="form-control" type="select" id="size" name = "size" min = "0" step="0.001" required>
                                 <option value="" selected disabled><?= $text['select_a_size'] ?></option>
+                                <option value="PP">PP</option>   
                                 <option value="P">P</option>
                                 <option value="M">M</option>
                                 <option value="G">G</option>
+                                <option value="GG">GG</option>
+                                <option value="XG">XG</option>
                             </select>
                         </div>
                         <form action="<?= BASE_URL ?>/pages/cart.php" method="POST">
