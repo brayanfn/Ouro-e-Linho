@@ -42,12 +42,20 @@ if ($removesingle && isset($_SESSION['cart'][$removesingle])) {
 
 $products = [];
 
+$products = [];
+
 foreach ($_SESSION['cart'] as $id => $qtd) {
     $sql = "SELECT * FROM products WHERE id = :id";
     $stmt = $con->prepare($sql);
     $stmt->execute([':id' => $id]);
 
-    $products[] = $stmt->fetch(PDO::FETCH_ASSOC);
+    $product = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($product) {
+        $products[] = $product;
+    } else {
+        unset($_SESSION['cart'][$id]);
+    }
 }
 
 require_once __DIR__ . '/../includes/header.php';
