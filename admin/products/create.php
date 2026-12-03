@@ -11,7 +11,23 @@ require_once __DIR__ . '/../../includes/auth-admin.php';
 $flash = $_SESSION['flash'] ?? null;
 unset($_SESSION['flash']);
 
-$sizes =['PP', 'P', 'M', 'G', 'GG', 'XG'];
+$sizes = ['PP', 'P', 'M', 'G', 'GG', 'XG'];
+
+$stmt = $con->prepare("
+    SELECT COLUMN_TYPE
+    FROM INFORMATION_SCHEMA.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE()
+    AND TABLE_NAME = 'products'
+    AND COLUMN_NAME = 'category'
+");
+
+$stmt->execute();
+
+$columnType = $stmt->fetchColumn();
+
+preg_match_all("/'([^']+)'/", $columnType, $matches);
+
+$categories = $matches[1];
 
 require_once __DIR__ . '/../../includes/header.php';
 require_once __DIR__ . '/../../includes/navbar.php';
@@ -23,13 +39,13 @@ require_once __DIR__ . '/../../includes/navbar.php';
         <h1 class="fw-bold mb-1">
             <?= $text['new_product'] ?>
         </h1>
-        <p class="text-muted mb-0"><?= $text['create_product'] ?></p>   
+        <p class="text-muted mb-0"><?= $text['create_product'] ?></p>
     </section>
 
     <?php if ($flash): ?>
-     <div class="alert alert-<?= htmlspecialchars($flash['type']) ?>">
-        <?= htmlspecialchars($flash['msg']) ?>
-     </div>
+        <div class="alert alert-<?= htmlspecialchars($flash['type']) ?>">
+            <?= htmlspecialchars($flash['msg']) ?>
+        </div>
     <?php endif; ?>
 
     <section class="card">
@@ -45,16 +61,6 @@ require_once __DIR__ . '/../../includes/navbar.php';
                     <textarea class="form-control" id="description" name="description" rows="3" required></textarea>
                 </div>
 
-                <?php
-                    $categories = [
-                        'camiseta' => $text['shirts'],
-                        'calca'    => $text['pants'],
-                        'jaqueta'  => $text['jackets'],
-                        'casaco'   => $text['coats'],
-                        'moleton'  => $text['sweatshirts'], 
-                    ];
-                ?>
-                
                 <div class="row">
                     <div class="col-md-6">
                         <div class="mb-3">
@@ -67,8 +73,10 @@ require_once __DIR__ . '/../../includes/navbar.php';
                         <div class="mb-3">
                             <label for="category" class="form-label"><?= $text['category'] ?></label>
                             <select class="form-control" id="category" name="category" required>
-                                <?php foreach ($categories as $value => $label): ?>
-                                    <option value="<?= $value ?>"><?= $label ?></option>
+                                <?php foreach ($categories as $category): ?>
+                                    <option value="<?= htmlspecialchars($category) ?>">
+                                        <?= htmlspecialchars(ucfirst($category)) ?>
+                                    </option>
                                 <?php endforeach; ?>
                             </select>
                         </div>
@@ -77,23 +85,23 @@ require_once __DIR__ . '/../../includes/navbar.php';
 
                 <div class="row">
                     <div class="col-md-6">
-                      <div class="mb-3">
-                        <label for="size" class="form-label"><?= $text['size'] ?></label>
-                        <select class="form-control" id="size" name="size" required>
-                            <?php foreach ($sizes as $size): ?>
-                                <option value="<?= $size ?>"><?= $size ?></option>
-                            <?php endforeach; ?>
-                        </select>
+                        <div class="mb-3">
+                            <label for="size" class="form-label"><?= $text['size'] ?></label>
+                            <select class="form-control" id="size" name="size" required>
+                                <?php foreach ($sizes as $size): ?>
+                                    <option value="<?= $size ?>"><?= $size ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
                     </div>
-                </div>
 
-                <div class="col-md-6">
-                    <div class="mb-3">
-                        <label for="stock" class="form-label"><?= $text['stock'] ?></label>
-                        <input type="number" min="0" step="1" class="form-control" id="stock" name="stock" required>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label for="stock" class="form-label"><?= $text['stock'] ?></label>
+                            <input type="number" min="0" step="1" class="form-control" id="stock" name="stock" required>
+                        </div>
                     </div>
                 </div>
-            </div>
 
                 <div class="mb-3">
                     <label for="image" class="form-label"><?= $text['image'] ?></label>
@@ -107,5 +115,5 @@ require_once __DIR__ . '/../../includes/navbar.php';
 </main>
 
 <?php
-  require_once __DIR__ . '/../../includes/footer.php';
+require_once __DIR__ . '/../../includes/footer.php';
 ?>
