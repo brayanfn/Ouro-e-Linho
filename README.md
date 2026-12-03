@@ -36,13 +36,17 @@ A estrutura de diretórios será definida e atualizada conforme o desenvolviment
 ```text
 Ouro-e-Linho/
 ├── assets/          # Imagens, fontes e outros recursos
+  ├── css/             # Arquivos de estilização
+  ├── js/              # Arquivos de javascript básico
+  ├── uploads/              # Arquivos upload do site
+  └── images/              # Arquivos imagens do desenvolvimento e identidade do site
 ├── admin/           # Páginas aos recursos dos administradores
 ├── lang/            # Arquivos de tradução
-├── css/             # Arquivos de estilização
 ├── pages/           # Páginas da aplicação
+  └── index.php        # Página inicial
 ├── includes/        # Componentes PHP reutilizáveis
-├── database/        # Scripts SQL e estrutura do banco de dados
-├── index.php        # Página inicial
+├── database/        # Arquivos de conexão com Banco de dados
+├── tables/          # Arquivos script para criação das tabelas Banco de dados
 └── README.md        # Documentação do projeto
 ```
 
