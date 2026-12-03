@@ -14,6 +14,7 @@ CSS3 — estilização e personalização da interface.
 Bootstrap — desenvolvimento de layouts responsivos e componentes visuais.
 PHP — desenvolvimento da lógica de negócio e funcionalidades do sistema.
 SQL — gerenciamento e consulta dos dados do banco de dados.
+JS - sugestão de pesquisas
 
 | Tecnologia               | Finalidade                      |
 | ------------------------ | ------------------------------- |
@@ -22,6 +23,7 @@ SQL — gerenciamento e consulta dos dados do banco de dados.
 | Bootstrap                | Layouts responsivos             |
 | PHP                      | Lógica e funcionalidades        |
 | SQL                      | Gerenciamento do banco de dados |
+| JS                       | Javascript básico para sugestão de pesquisa |
 
 🎯 Objetivos do Projeto
 Desenvolver uma loja virtual de vestuário.
