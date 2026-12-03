@@ -15,7 +15,7 @@ $categories = $stmt->fetchAll(PDO::FETCH_COLUMN);
         <div class="hero__content">
             <span class="hero__subtitle"><?= $text['new_collection'] ?></span>
             <h2 class="hero__title py-4"><?= $text['the_basics_with_a_touch_of_tailoring'] ?></h2>
-            <button class="hero__button px-10 py-4"><?= $text['shop_now'] ?></button>
+            <a href="<?= BASE_URL ?>/pages/catalog.php" class="hero__button px-10 py-4"><?= $text['shop_now'] ?></a>
         </div>
     </section>
 
