@@ -21,13 +21,29 @@ $size        = $_POST['size'] ?? '';
 $price       = $_POST['price'] ?? '';
 $stock       = $_POST['stock'] ?? '';
 
+$stmt = $con->prepare("
+    SELECT COLUMN_TYPE
+    FROM INFORMATION_SCHEMA.COLUMNS
+    WHERE TABLE_SCHEMA = DATABASE()
+    AND TABLE_NAME = 'products'
+    AND COLUMN_NAME = 'category'
+");
+
+$stmt->execute();
+
+$columnType = $stmt->fetchColumn();
+
+preg_match_all("/'([^']+)'/", $columnType, $matches);
+
+$categories = $matches[1];
+
 // Valida os dados
 if (
     $name === '' || $description === '' ||
     !is_numeric($price) || $price < 0 ||
     !ctype_digit((string) $stock) ||
     !in_array($size, ['PP', 'P', 'M', 'G', 'GG', 'XG'], true) ||
-    !in_array($category, ['camiseta', 'calca', 'jaqueta'], true)
+    !in_array($category, $categories, true)
 ) {
     $_SESSION['flash'] = [
         'type' => 'danger',
