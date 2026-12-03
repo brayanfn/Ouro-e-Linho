@@ -69,3 +69,4 @@ A licença do projeto é a GNU General Public License v3.0.
 | ChatGPT                           | Documentação    | Auxílio na documentação do código                               | Documentação analisada e revisada pela equipe                |
 | Claude e ChatGPT                  | Desenvolvimento | Apoio na estilização e resolução de dúvidas relacionadas ao CSS | Estilização revisada, ajustada e validada pela equipe.       |
 | ChatGPT                           | Desenvolvimento | Auxílio na identificação e análise de erros no código.          | Correções analisadas, implementadas e validadas pela equipe. |
+| ChatGPT e Gemini                  | Desenvolvimento | Auxílio na consulta dos valores de uma coluna ENUM no banco de dados e sua conversão em um array PHP para validação dinâmica das categorias.| Implementação analisada, compreendida e validada pela equipe. |
