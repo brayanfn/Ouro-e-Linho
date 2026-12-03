@@ -128,7 +128,7 @@ require_once __DIR__ . '/../../includes/navbar.php';
                     <?php if ($product['image']): ?>
                         <div class="mb-2">
                             <p class="text-muted mb-1"><?= $text['current_image'] ?></p>
-                            <img src="<?= htmlspecialchars($product['image']) ?>" alt="<?= htmlspecialchars($product['name']) ?>" style="max-height: 150px;">
+                            <img src="<?= htmlspecialchars($product['image']) ?>" alt="<?= htmlspecialchars($product['name']) ?>" style="max-height: 150px; max-width: 100%; object-fit: contain;">
                         </div>
                     <?php endif; ?>
 

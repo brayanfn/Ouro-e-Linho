@@ -47,7 +47,7 @@ $categories = [
             <?php if (!$products): ?>
                 <p class="mb-0"><?= $text['no_products'] ?></p>
             <?php else: ?>
-                <div class="admin-products__table-wrapper">
+               <div class="admin-products__table-wrapper" style="overflow-x: auto;">
                 <table class="table align-middle admin-products__table">
                     <thead>
                         <tr>
@@ -64,9 +64,11 @@ $categories = [
                         <?php foreach ($products as $p): ?>
                             <tr>
                                 <td>
-                                    <?php if ($p['image']): ?>
-                                        <img src="<?= htmlspecialchars($p['image']) ?>" alt="<?= htmlspecialchars($p['name']) ?>" class="admin-products__thumb">
-                                    <?php endif; ?>
+                                    <img
+                                    src="<?= htmlspecialchars($p['image']) ?>"
+                                    alt="<?= htmlspecialchars($p['name']) ?>"
+                                    class="admin-products__thumb"
+                                    style="width: 70px !important; height: 70px !important; object-fit: contain;">
                                 </td>
                                 <td><?= htmlspecialchars($p['name']) ?></td>
                                 <td><?= htmlspecialchars($categories[$p['category']] ?? $p['category']) ?></td>
